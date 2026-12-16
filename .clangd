@@ -1,0 +1,4 @@
+CompileFlags:
+  CompilationDatabase: /home/me/Yandex.Disk/esp32-projects/AudioSlrBallanseTester/build
+  Remove: [-m*, -f*]
+  BuiltinHeaders: QueryDriver
