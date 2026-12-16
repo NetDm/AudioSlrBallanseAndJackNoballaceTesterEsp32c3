@@ -1,11 +1,38 @@
-ESP-IDF template app
-====================
+ESP-IDF Тестер эмулирующий бас гитару и микрофоны на частотах 1кгц и 100гц с амплитудами 2мв, 20мв, 50мв для ремонта микшеров и усилителей   
 
-This is a template application to be used with [Espressif IoT Development Framework](https://github.com/espressif/esp-idf).
+    Собран на esp32c3. Управление: короткие нажатия менее 1 сек - переключают форму:    
+    - Синус - светодиод 1 раз моргает - пауза
+    - Треугольный сигнал 2 раза моргает - пауза 
+    - Прямоугольный меандр 3 раза моргает - пауза
+    Длительное нажатие более 1 сек:
+    - 2й Светодиод погашен - 2мв выход микрофон 1кгц (ремонт трактов осциллографом / "глазом")
+    - Светиться - 50мв Бас гитара 100гц    
 
-Please check [ESP-IDF docs](https://docs.espressif.com/projects/esp-idf/en/latest/get-started/index.html) for getting started instructions.
-
-*Code in this repository is in the Public Domain (or CC0 licensed, at your option.)
-Unless required by applicable law or agreed to in writing, this
-software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
-CONDITIONS OF ANY KIND, either express or implied.*
+        
+```
+//   
+//--GPIO4 --- 165K -------.--------||------.---- OUT_BAL +   
+//--GPIO5 ----- 100 Ом -----'    100мкФ    |   
+//                          |             .-.    
+//--DGND ------6K8 ---------'             | | 2K4    
+//                                        '-'     
+//                              DGND ------+------- SLR-GND    
+//                                         |    
+//                                        .-.    
+//                                        | | 2K4   
+//                                        '-'   
+//--GPIO6 --- 165K -------.-----||---------'---- OUT_BAL -   
+//--GPIO7 -----100 ОМ ---'    100мкФ   
+//--DGND ------6K8 ------'   
+//    
+//                           DGND ------.------- jack-GND   
+//                                      |   
+//                                     .-.    
+//                                     | | 2K4    
+//                                     '-'    
+//                                      |   
+//--GPIO3 ---- 165K ------.-----||------'---- OUT_BAL -    
+//                       |     100мкФ    
+//--DGND ------1K0 ------'   
+//    
+```
